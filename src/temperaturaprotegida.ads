@@ -1,24 +1,16 @@
-with System;
-with Ada.Real_Time; use Ada.Real_Time;
+with Ada.Text_IO; use Ada.Text_IO;
 
-package TemperaturaProtegida is
+package CompuertaProtegida is
 
-   -- Definición del tipo Temperatura
-   type Temperatura is new Float range 0.0 .. 3000.0;
+   type Estado_Compuerta is (Abierta, Cerrada);
 
-   -- Protected type para manejar la temperatura de forma segura
-   protected type TemperaturaProtegida is
-      pragma Priority(System.Default_Priority);
-
-      -- Operaciones públicas
-      procedure Iniciar; --Iniciar temperatura
-      entry Leer(Temp : out Temperatura); -- Permite sincronización con barrera
-      procedure Marca_Disponible;
-
+   protected type Tipo_Compuerta is
+      procedure Iniciar;
+      procedure Abrir;
+      procedure Cerrar;
+      function EstaAbierta return Boolean;
    private
-      -- Variables privadas; solo accesibles dentro del protected
-      Temp_Actual : Temperatura := 1450.0; -- Almacena temperatura actual del reactor
-      Dato_Disponible : Boolean := False; -- Flag de sincronización
-   end TemperaturaProtegida;
+      Estado : Estado_Compuerta := Cerrada;
+   end Tipo_Compuerta;
 
-end TemperaturaProtegida;
+end CompuertaProtegida;

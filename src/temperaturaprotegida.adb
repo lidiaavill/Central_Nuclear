@@ -30,6 +30,13 @@ package body TemperaturaProtegida is -- implementación del paquete
          Put_Line("Temperatura leída: " & Temperatura'Image(Temp_Actual));
       end Marca_Disponible;
 
-   end TemperaturaProtegida;
+    procedure Modificar(Delta : Temperatura) is
+   begin
+      Temp_Actual := Temp_Actual + Delta;
+      end Modificar;
+
+   end TemperaturaProtegida
+
+
 
 end TemperaturaProtegida;

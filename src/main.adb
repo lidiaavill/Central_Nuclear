@@ -1,56 +1,98 @@
 with Ada.Text_IO; use Ada.Text_IO;
 with Ada.Real_Time; use Ada.Real_Time;
+with CompuertaProtegida; use CompuertaProtegida;
 
-procedure main is
+procedure Main is
 
    -- ============================================
    -- TIPO PROTEGIDO PARA LA TEMPERATURA
    -- ============================================
    protected type TemperaturaProtegida is
-      procedure escribir(valor: Integer);
-      procedure leer(valor: out Integer);
+      procedure Escribir(Valor : Integer);
+      procedure Leer(Valor : out Integer);
+      procedure Modificar(Cambio : Integer);
    private
-      temp : Integer := 1450;
+      Temp : Integer := 1450;
    end TemperaturaProtegida;
 
    protected body TemperaturaProtegida is
-      procedure escribir(valor: Integer) is
+      procedure Escribir(Valor : Integer) is
       begin
-         temp := valor;
-      end escribir;
+         Temp := Valor;
+      end Escribir;
 
-      procedure leer(valor: out Integer) is
+      procedure Leer(Valor : out Integer) is
       begin
-         -- SIN DELAY aquí (causaba el warning)
-         valor := temp;
-      end leer;
+         Valor := Temp;
+      end Leer;
+
+      procedure Modificar(Cambio : Integer) is
+      begin
+         Temp := Temp + Cambio;
+      end Modificar;
    end TemperaturaProtegida;
 
    -- ============================================
    -- TAREA DE CONTROL DEL REACTOR
    -- ============================================
-   task type ControlReactor (temp: access TemperaturaProtegida);
+   task type ControlReactor (
+      Temp : access TemperaturaProtegida;
+      Comp : access CompuertaProtegida.Compuerta
+   );
 
    task body ControlReactor is
-      id : Integer := 1;
+      Id : Integer := 1;
       Periodo : constant Time_Span := Seconds(2);
       Siguiente : Time;
-      temperaturaLeida : Integer;
+      TemperaturaLeida : Integer;
    begin
       Siguiente := Clock;
-
       loop
-         -- SIMULAMOS LA LECTURA DEL SENSOR AQUÍ (0.1s)
+         -- Simulamos la lectura del sensor
          delay 0.1;
 
          -- Leer temperatura
-         temp.leer(temperaturaLeida);
+         Temp.Leer(TemperaturaLeida);
 
-         -- Mostrar temperatura
-         Put_Line("Reactor" & Integer'Image(id) &
-                  " - Temperatura:" & Integer'Image(temperaturaLeida) & "º");
+         -- Lógica de decisión
+         if TemperaturaLeida < 1500 then
+            Put_Line("Reactor" & Integer'Image(Id) &
+                     ": Temperatura normal (" & Integer'Image(TemperaturaLeida) & "º)");
 
-         -- Esperar al siguiente período
+         elsif TemperaturaLeida >= 1500 and TemperaturaLeida < 1750 then
+            Put_Line("Reactor" & Integer'Image(Id) &
+                     ": Temperatura alta (" & Integer'Image(TemperaturaLeida) &
+                     "º), abriendo compuerta");
+
+            Comp.Abrir;
+
+            loop
+               delay 1.0;
+               Temp.Modificar(-50);
+               Temp.Leer(TemperaturaLeida);
+               exit when TemperaturaLeida < 1500;
+            end loop;
+
+            Comp.Cerrar;
+            Put_Line("Reactor" & Integer'Image(Id) & ": Temperatura normalizada");
+
+         else
+            Put_Line("¡¡¡REACTOR" & Integer'Image(Id) &
+                     " CRÍTICO!!! (" & Integer'Image(TemperaturaLeida) & "º)");
+            Comp.Abrir;
+
+            loop
+               delay 1.0;
+               Temp.Modificar(-50);
+               Temp.Leer(TemperaturaLeida);
+               exit when TemperaturaLeida < 1500;
+            end loop;
+
+            Comp.Cerrar;
+            Put_Line("Reactor" & Integer'Image(Id) &
+                     ": Temperatura normalizada desde estado crítico");
+         end if;
+
          Siguiente := Siguiente + Periodo;
          delay until Siguiente;
       end loop;
@@ -59,7 +101,8 @@ procedure main is
    -- ============================================
    -- VARIABLES
    -- ============================================
-   temp1 : aliased TemperaturaProtegida;
+   Temp1 : aliased TemperaturaProtegida;
+   Comp1 : aliased CompuertaProtegida.Compuerta;
 
 -- ============================================
 -- PROGRAMA PRINCIPAL
@@ -68,10 +111,10 @@ begin
    Put_Line("=== Control de Reactores ===");
 
    declare
-      control1 : ControlReactor(temp1'Access);
+      Reactor1 : ControlReactor(Temp1'Access, Comp1'Access);
    begin
       delay 30.0;
    end;
 
    Put_Line("=== Sistema detenido ===");
-end main;
+end Main;

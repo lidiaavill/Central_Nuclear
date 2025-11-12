@@ -7,6 +7,7 @@ P ZX
 
 RN
 RV NO_DELAY
+RV NO_DIRECT_BOOLEAN_OPERATORS
 RV NO_FIXED_POINT
 RV NO_IO
 RV NO_LOCAL_PROTECTED_OBJECTS
@@ -21,7 +22,7 @@ RV NO_IMPLEMENTATION_PRAGMAS
 RV MAX_TASKS=1+
 RV MAX_ENTRY_QUEUE_LENGTH=1+
 
-U main%b		main.adb		0938aa12 NE OO SU IL
+U main%b		main.adb		c2b22594 NE OO SU
 W ada%s			ada.ads			ada.ali
 Z ada.calendar.delays%s	a-caldel.adb		a-caldel.ali
 Z ada.exceptions%s	a-except.adb		a-except.ali
@@ -29,7 +30,9 @@ W ada.real_time%s	a-reatim.adb		a-reatim.ali
 Z ada.real_time.delays%s  a-retide.adb		a-retide.ali
 Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
 W ada.text_io%s		a-textio.adb		a-textio.ali
+W compuertaprotegida%s	compuertaprotegida.adb	compuertaprotegida.ali
 Z system%s		system.ads		system.ali
+Z system.concat_3%s	s-conca3.adb		s-conca3.ali
 Z system.concat_5%s	s-conca5.adb		s-conca5.ali
 Z system.img_int%s	s-imgint.ads		s-imgint.ali
 Z system.parameters%s	s-parame.adb		s-parame.ali
@@ -53,13 +56,15 @@ D a-stuten.ads		20210520051130 808c40ad ada.strings.utf_encoding%s
 D a-tags.ads		20210520051130 9eaa38c6 ada.tags%s
 D a-textio.ads		20210520051130 aef4d56d ada.text_io%s
 D a-unccon.ads		20210520051130 0e9b276f ada.unchecked_conversion%s
+D compuertaprotegida.ads  20251112181834 0e400d72 compuertaprotegida%s
 D interfac.ads		20210520051132 edec285f interfaces%s
 D i-c.ads		20210520051132 d9beded9 interfaces.c%s
 D i-cstrin.ads		20210520051132 341d0ddf interfaces.c.strings%s
 D i-cstrea.ads		20210520051132 e53d8b8e interfaces.c_streams%s
-D main.adb		20251112143246 a58c830c main%b
+D main.adb		20251112181904 604601f8 main%b
 D system.ads		20210520051136 2ffa5114 system%s
 D s-atacco.ads		20210520051132 4c36d12f system.address_to_access_conversions%s
+D s-conca3.ads		20210520051132 0b705ca5 system.concat_3%s
 D s-conca5.ads		20210520051132 875e432e system.concat_5%s
 D s-crtl.ads		20210520051132 0ebbdb71 system.crtl%s
 D s-exctab.ads		20210520051132 54135002 system.exception_table%s
@@ -89,35 +94,47 @@ D s-wchcon.ads		20210520051136 1b7d22d2 system.wch_con%s
 D s-win32.ads		20210520051136 15ac53fb system.win32%s
 D unchconv.ads		20210520051136 ca2f9e18 unchecked_conversion%s
 G a e
-G c Z b b [main standard 4 11 none]
+G c Z b b [main standard 5 11 none]
+G r s compuerta [main standard 5 11 none] [compuertaVIP compuertaprotegida 7 4 none]
+G r p none [main standard 5 11 none] [abrir compuertaprotegida__compuerta 9 17 none]
+G r p none [main standard 5 11 none] [cerrar compuertaprotegida__compuerta 10 17 none]
 X 1 ada.ads
-16K9*Ada 20e8 19|1r6 1r23 2r6 2r25
+16K9*Ada 20e8 20|1r6 1r23 2r6 2r25
 X 6 a-reatim.ads
-39K13*Real_Time 185e18 19|2w10 2r29
-49O9*Time<duration> 19|37r19
-54O9*Time_Span<duration> 19|36r26
-61V13*Clock{49O9} 19|40s20
-65V14*"+"{49O9} 19|54s33
-122V13*Seconds{54O9} 19|36s39
+39K13*Real_Time 185e18 20|2w10 2r29
+49O9*Time<duration> 20|46r19
+54O9*Time_Span<duration> 20|45r26
+61V13*Clock{49O9} 20|49s20
+65V14*"+"{49O9} 20|96s33
+122V13*Seconds{54O9} 20|45s39
 X 13 a-textio.ads
-58K13*Text_IO 725e16 19|1w10 1r27
-506U14*Put_Line 19|50s10 68s4 76s4
-X 19 main.adb
-4U11*main 4b11 77l5 77t9
-9W19 TemperaturaProtegida 13E7 14l8 14e28 16b19 27l8 27t28 32r43 62r20
-10U17 escribir 10>26 17b17 20l11 20t19
-10i26 valor{integer} 17b26 19r18
-11U17 leer 11<22 22b17 26l11 26t15 47s15
-11i22 valor{integer} 22b22 25m10
-13i7 temp{integer} 19r10 25r19
-32T14 ControlReactor 32d30 34b14 57l8 57t22 71r18
-35i7 id{integer} 50r45
-36o7 Periodo{6|54O9} 54r35
-37o7 Siguiente{6|49O9} 40m7 54m10 54r23 55r22
-38i7 temperaturaLeida{integer} 47m20 51r53
-62w4 temp1{9W19} 71m33 71r33
-71t7 control1{32T14}
-X 35 s-stausa.ads
+58K13*Text_IO 725e16 20|1w10 1r27
+506U14*Put_Line 20|59s13 63s13 77s13 80s13 92s13 111s4 119s4
+X 15 compuertaprotegida.ads
+3K9*CompuertaProtegida 16e23 20|3w6 3r30 40r21 105r20
+7W19*Compuerta 14e17 20|40r40 105r39
+9U17 Abrir 20|67s18 82s18
+10U17 Cerrar 20|76s18 91s18
+X 20 main.adb
+5U11*Main 5b11 120l5 120t9
+10W19 TemperaturaProtegida 15E7 16l8 16e28 18b19 33l8 33t28 39r21 104r20
+11U17 Escribir 11>26 19b17 22l11 22t19
+11i26 Valor{integer} 19b26 21r18
+12U17 Leer 12<22 24b17 27l11 27t15 55s15 72s21 87s21
+12i22 Valor{integer} 24b22 26m10
+13U17 Modificar 13>27 29b17 32l11 32t20 71s21 86s21
+13i27 Cambio{integer} 29b27 31r25
+15i7 Temp{integer} 21r10 26r19 31r10 31r18
+38T14 ControlReactor 39d7 40d7 43b14 99l8 99t22 114r18
+44i7 Id{integer} 59r48 63r48 77r48 80r51 92r48
+45o7 Periodo{6|54O9} 96r35
+46o7 Siguiente{6|49O9} 49m7 96m10 96r23 97r22
+47i7 TemperaturaLeida{integer} 55m20 58r13 60r63 62r16 62r45 64r61 72m26
+. 73r26 81r54 87m26 88r26
+104w4 Temp1{10W19} 114m33 114r33
+105w4 Comp1{15|7W19} 114m47 114r47
+114t7 Reactor1{38T14}
+X 37 s-stausa.ads
 208U14*Initialize 209i<c,__gnat_stack_usage_initialize>22
 273U14*Output_Results 277i<c,__gnat_stack_usage_output_results>22
 
