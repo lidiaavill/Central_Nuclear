@@ -9,10 +9,12 @@ RN
 RV NO_DELAY
 RV NO_EXCEPTION_HANDLERS
 RV NO_EXCEPTIONS
+RV NO_FIXED_POINT
 RV NO_FLOATING_POINT
 RV NO_IO
 RV NO_LOCAL_PROTECTED_OBJECTS
 RV NO_NESTED_FINALIZATION
+RV NO_RELATIVE_DELAY
 RV NO_STANDARD_STORAGE_POOLS
 RV NO_TASK_HIERARCHY
 RV NO_TASKING
@@ -22,8 +24,9 @@ RV NO_IMPLEMENTATION_PRAGMAS
 RV MAX_TASKS=1+
 RV MAX_ENTRY_QUEUE_LENGTH=1+
 
-U main%b		main.adb		845046ef NE OO SU
+U main%b		main.adb		aafc3651 NE OO SU
 W ada%s			ada.ads			ada.ali
+Z ada.calendar.delays%s	a-caldel.adb		a-caldel.ali
 Z ada.exceptions%s	a-except.adb		a-except.ali
 W ada.real_time%s	a-reatim.adb		a-reatim.ali
 Z ada.real_time.delays%s  a-retide.adb		a-retide.ali
@@ -43,6 +46,8 @@ Z system.tasking.stages%s  s-tassta.adb		s-tassta.ali
 W temperaturaprotegida%s  temperaturaprotegida.adb  temperaturaprotegida.ali
 
 D ada.ads		20210520051132 76789da1 ada%s
+D a-calend.ads		20210520051128 474d9720 ada.calendar%s
+D a-caldel.ads		20210520051128 9f20b83d ada.calendar.delays%s
 D a-except.ads		20210520051128 946f3014 ada.exceptions%s
 D a-finali.ads		20210520051128 bf4f806b ada.finalization%s
 D a-ioexce.ads		20210520051128 e4a01f64 ada.io_exceptions%s
@@ -59,7 +64,7 @@ D interfac.ads		20210520051132 edec285f interfaces%s
 D i-c.ads		20210520051132 d9beded9 interfaces.c%s
 D i-cstrin.ads		20210520051132 341d0ddf interfaces.c.strings%s
 D i-cstrea.ads		20210520051132 e53d8b8e interfaces.c_streams%s
-D main.adb		20251112095454 e908eb86 main%b
+D main.adb		20251112140006 8df30906 main%b
 D system.ads		20210520051136 2ffa5114 system%s
 D s-atacco.ads		20210520051132 4c36d12f system.address_to_access_conversions%s
 D s-conca5.ads		20210520051132 875e432e system.concat_5%s
@@ -97,42 +102,42 @@ D s-traent.ads		20210520051134 26a8d361 system.traceback_entries%s
 D s-unstyp.ads		20210520051134 2b077493 system.unsigned_types%s
 D s-wchcon.ads		20210520051136 1b7d22d2 system.wch_con%s
 D s-win32.ads		20210520051136 15ac53fb system.win32%s
-D temperaturaprotegida.ads  20251112095436 c1ec8477 temperaturaprotegida%s
+D temperaturaprotegida.ads  20251112140144 8bbb1649 temperaturaprotegida%s
 D unchconv.ads		20210520051136 ca2f9e18 unchecked_conversion%s
 G a e
 G c Z b b [main standard 5 11 none]
 G r s temperaturaprotegida [main standard 5 11 none] [temperaturaprotegidaVIP temperaturaprotegida 10 4 none]
-G r p none [main standard 5 11 none] [timer temperaturaprotegida__temperaturaprotegida 16 17 none]
+G r p none [main standard 5 11 none] [marca_disponible temperaturaprotegida__temperaturaprotegida 16 17 none]
 G r o none [main standard 5 11 none] [leer temperaturaprotegida__temperaturaprotegida 15 13 none]
 G r p none [main standard 5 11 none] [iniciar temperaturaprotegida__temperaturaprotegida 14 17 none]
 X 1 ada.ads
-16K9*Ada 20e8 18|1r6 1r23 2r6 2r25
-X 5 a-reatim.ads
-39K13*Real_Time 185e18 18|2w10 2r29
-49O9*Time<duration> 18|15r19
-54O9*Time_Span<duration> 18|14r26
-61V13*Clock{49O9} 18|18s20
-65V14*"+"{49O9} 18|31s33
-122V13*Seconds{54O9} 18|14s39
-X 12 a-textio.ads
-58K13*Text_IO 725e16 18|1w10 1r27
-506U14*Put_Line 18|27s10 35s7 39s4 40s4 41s4
-X 18 main.adb
-5U11*Main 5b11 47l5 47t9
-8w4 Temp_Reactor{56|10W19} 22r10 25r10 44r4
-11t9 Muestreador 13b14 36l8 36t19
-14o7 Periodo{5|54O9} 31r35
-15o7 Siguiente{5|49O9} 18m7 31m10 31r23 32r22
-16f7 Temp{56|7F9} 25m28 28r58
-20i11 I{integer} 27r47
-X 40 s-stausa.ads
+16K9*Ada 20e8 20|1r6 1r23 2r6 2r25
+X 7 a-reatim.ads
+39K13*Real_Time 185e18 20|2w10 2r29
+49O9*Time<duration> 20|15r19
+54O9*Time_Span<duration> 20|14r26
+61V13*Clock{49O9} 20|18s20
+65V14*"+"{49O9} 20|33s33
+122V13*Seconds{54O9} 20|14s39
+X 14 a-textio.ads
+58K13*Text_IO 725e16 20|1w10 1r27
+506U14*Put_Line 20|29s10 37s7 41s4 42s4 43s4
+X 20 main.adb
+5U11*Main 5b11 49l5 49t9
+8w4 Temp_Reactor{58|10W19} 24r10 27r10 46r4
+11t9 Muestreador 13b14 38l8 38t19
+14o7 Periodo{7|54O9} 33r35
+15o7 Siguiente{7|49O9} 18m7 33m10 33r23 34r22
+16f7 Temp{58|7F9} 27m28 30r58
+20i11 I{integer} 29r47
+X 42 s-stausa.ads
 208U14*Initialize 209i<c,__gnat_stack_usage_initialize>22
 273U14*Output_Results 277i<c,__gnat_stack_usage_output_results>22
-X 56 temperaturaprotegida.ads
-4K9*TemperaturaProtegida 18|3w6 3r32 8r19 56|24e25
-7F9*Temperatura<float> 18|16r14 28r40
-10W19*TemperaturaProtegida 18|8r40 56|22e28
-14U17 Iniciar 18|44s17
-15Y13 Leer 18|25s23
-16U17 Timer 18|22s23
+X 58 temperaturaprotegida.ads
+4K9*TemperaturaProtegida 20|3w6 3r32 8r19 58|24e25
+7F9*Temperatura<float> 20|16r14 30r40
+10W19*TemperaturaProtegida 20|8r40 58|22e28
+14U17 Iniciar 20|46s17
+15Y13 Leer 20|27s23
+16U17 Marca_Disponible 20|24s23
 

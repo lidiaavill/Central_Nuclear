@@ -1,6 +1,6 @@
 with Ada.Text_IO; use Ada.Text_IO;
 
-package body TemperaturaProtegida is
+package body TemperaturaProtegida is -- implementación del paquete
 
    protected body TemperaturaProtegida is
 
@@ -8,7 +8,7 @@ package body TemperaturaProtegida is
       procedure Iniciar is
       begin
          Temp_Actual := 1450.0;
-         Dato_Disponible := False;
+         Dato_Disponible := False; --No hay dato disponible para leer
          Put_Line("Temperatura inicializada a 1450º");
       end Iniciar;
 
@@ -19,18 +19,15 @@ package body TemperaturaProtegida is
          Dato_Disponible := False;  -- Consumir el dato
       end Leer;
 
-      -- Simular lectura del sensor (tarda 0.1 segundos)
-      procedure Timer is
+      -- Marcar que hay un dato disponible para leer
+      procedure Marca_Disponible is
       begin
-         -- Simular el tiempo de lectura del sensor
-         delay 0.1;
-
          -- Marcar que hay un dato disponible
          Dato_Disponible := True;
 
          -- Para debug (opcional)
-         -- Put_Line("Temperatura leída: " & Temperatura'Image(Temp_Actual));
-      end Timer;
+         Put_Line("Temperatura leída: " & Temperatura'Image(Temp_Actual));
+      end Marca_Disponible;
 
    end TemperaturaProtegida;
 

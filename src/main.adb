@@ -12,14 +12,16 @@ procedure Main is
 
    task body Muestreador is
       Periodo : constant Time_Span := Seconds(2);
-      Siguiente : Time;
+      Siguiente : Time; --Momento del proximo muestreo
       Temp : Temperatura;
    begin
-      Siguiente := Clock;
+      Siguiente := Clock; --Instante inicial
 
       for I in 1..5 loop
          -- Simular la lectura del sensor (Timer)
-         Temp_Reactor.Timer;
+         delay 0.1;
+
+         Temp_Reactor.Marca_Disponible;
 
          -- Leer la temperatura
          Temp_Reactor.Leer(Temp);
