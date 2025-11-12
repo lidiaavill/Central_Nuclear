@@ -1,2 +1,2 @@
-compuertaprotegida.adb:16:13: warning: potentially blocking operation in protected operation [enabled by default]
-compuertaprotegida.adb:25:13: warning: potentially blocking operation in protected operation [enabled by default]
+compuertaprotegida.adb:14:13: warning: potentially blocking operation in protected operation [enabled by default]
+compuertaprotegida.adb:23:13: warning: potentially blocking operation in protected operation [enabled by default]

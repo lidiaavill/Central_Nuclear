@@ -44,6 +44,7 @@ package body ada_main is
    E181 : Short_Integer; pragma Import (Ada, E181, "system__tasking__queuing_E");
    E173 : Short_Integer; pragma Import (Ada, E173, "system__tasking__stages_E");
    E161 : Short_Integer; pragma Import (Ada, E161, "compuertaprotegida_E");
+   E193 : Short_Integer; pragma Import (Ada, E193, "temperaturaprotegida_E");
 
    Sec_Default_Sized_Stacks : array (1 .. 1) of aliased System.Secondary_Stack.SS_Stack (System.Parameters.Runtime_Default_Sec_Stack_Size);
 
@@ -283,6 +284,7 @@ package body ada_main is
       System.Tasking.Stages'Elab_Body;
       E173 := E173 + 1;
       E161 := E161 + 1;
+      E193 := E193 + 1;
    end adainit;
 
    procedure Ada_Main_Program;
@@ -321,6 +323,7 @@ package body ada_main is
 
 --  BEGIN Object file/option list
    --   C:\Users\villa\Desktop\USAL\YO\4 Curso\1 CUATRI\PROGRA\ADA\trabajo\obj\compuertaprotegida.o
+   --   C:\Users\villa\Desktop\USAL\YO\4 Curso\1 CUATRI\PROGRA\ADA\trabajo\obj\temperaturaprotegida.o
    --   C:\Users\villa\Desktop\USAL\YO\4 Curso\1 CUATRI\PROGRA\ADA\trabajo\obj\main.o
    --   -LC:\Users\villa\Desktop\USAL\YO\4 Curso\1 CUATRI\PROGRA\ADA\trabajo\obj\
    --   -LC:\Users\villa\Desktop\USAL\YO\4 Curso\1 CUATRI\PROGRA\ADA\trabajo\obj\

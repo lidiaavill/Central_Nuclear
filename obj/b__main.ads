@@ -40,7 +40,7 @@ package ada_main is
    pragma Export (C, main, "main");
 
    type Version_32 is mod 2 ** 32;
-   u00001 : constant Version_32 := 16#c2b22594#;
+   u00001 : constant Version_32 := 16#56a534e4#;
    pragma Export (C, u00001, "mainB");
    u00002 : constant Version_32 := 16#2e11c0b1#;
    pragma Export (C, u00002, "system__standard_libraryB");
@@ -358,9 +358,9 @@ package ada_main is
    pragma Export (C, u00158, "system__finalization_rootS");
    u00159 : constant Version_32 := 16#d265cbbc#;
    pragma Export (C, u00159, "system__file_control_blockS");
-   u00160 : constant Version_32 := 16#35f67d14#;
+   u00160 : constant Version_32 := 16#6c5c26ac#;
    pragma Export (C, u00160, "compuertaprotegidaB");
-   u00161 : constant Version_32 := 16#a0b4d81f#;
+   u00161 : constant Version_32 := 16#57ea56ca#;
    pragma Export (C, u00161, "compuertaprotegidaS");
    u00162 : constant Version_32 := 16#ac06ab59#;
    pragma Export (C, u00162, "system__tasking__protected_objectsB");
@@ -422,10 +422,14 @@ package ada_main is
    pragma Export (C, u00190, "system__tasking__utilitiesB");
    u00191 : constant Version_32 := 16#6b757be7#;
    pragma Export (C, u00191, "system__tasking__utilitiesS");
-   u00192 : constant Version_32 := 16#eca5ecae#;
-   pragma Export (C, u00192, "system__memoryB");
-   u00193 : constant Version_32 := 16#76873720#;
-   pragma Export (C, u00193, "system__memoryS");
+   u00192 : constant Version_32 := 16#034a9292#;
+   pragma Export (C, u00192, "temperaturaprotegidaB");
+   u00193 : constant Version_32 := 16#8aafd6ed#;
+   pragma Export (C, u00193, "temperaturaprotegidaS");
+   u00194 : constant Version_32 := 16#eca5ecae#;
+   pragma Export (C, u00194, "system__memoryB");
+   u00195 : constant Version_32 := 16#76873720#;
+   pragma Export (C, u00195, "system__memoryS");
 
    --  BEGIN ELABORATION ORDER
    --  ada%s
@@ -620,6 +624,8 @@ package ada_main is
    --  system.tasking.stages%b
    --  compuertaprotegida%s
    --  compuertaprotegida%b
+   --  temperaturaprotegida%s
+   --  temperaturaprotegida%b
    --  main%b
    --  END ELABORATION ORDER
 

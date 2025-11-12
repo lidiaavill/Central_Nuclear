@@ -1,16 +1,9 @@
-with Ada.Text_IO; use Ada.Text_IO;
-
-package CompuertaProtegida is
-
-   type Estado_Compuerta is (Abierta, Cerrada);
-
-   protected type Tipo_Compuerta is
-      procedure Iniciar;
-      procedure Abrir;
-      procedure Cerrar;
-      function EstaAbierta return Boolean;
+package TemperaturaProtegida is
+   protected type Temperatura is
+      procedure Escribir(Valor : Integer);
+      procedure Leer(Valor : out Integer);
+      procedure Modificar(Cambio : Integer);
    private
-      Estado : Estado_Compuerta := Cerrada;
-   end Tipo_Compuerta;
-
-end CompuertaProtegida;
+      Temp : Integer := 1400;
+   end Temperatura;
+end TemperaturaProtegida;

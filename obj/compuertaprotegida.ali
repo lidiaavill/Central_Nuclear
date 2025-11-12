@@ -12,7 +12,7 @@ RV NO_PROTECTED_TYPES
 RV NO_RELATIVE_DELAY
 RV NO_IMPLEMENTATION_PRAGMAS
 
-U compuertaprotegida%b	compuertaprotegida.adb	35f67d14 NE OO PK
+U compuertaprotegida%b	compuertaprotegida.adb	6c5c26ac NE OO PK
 W ada%s			ada.ads			ada.ali
 Z ada.calendar.delays%s	a-caldel.adb		a-caldel.ali
 Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
@@ -20,10 +20,8 @@ W ada.text_io%s		a-textio.adb		a-textio.ali
 Z system.soft_links%s	s-soflin.adb		s-soflin.ali
 Z system.tasking.protected_objects%s  s-taprob.adb  s-taprob.ali
 
-U compuertaprotegida%s	compuertaprotegida.ads	a0b4d81f EE NE OO PK
-W ada%s			ada.ads			ada.ali
+U compuertaprotegida%s	compuertaprotegida.ads	57ea56ca EE NE OO PK
 Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
-W ada.text_io%s		a-textio.adb		a-textio.ali
 Z system.tasking%s	s-taskin.adb		s-taskin.ali
 Z system.tasking.protected_objects%s  s-taprob.adb  s-taprob.ali
 
@@ -39,8 +37,8 @@ D a-stuten.ads		20210520051130 808c40ad ada.strings.utf_encoding%s
 D a-tags.ads		20210520051130 9eaa38c6 ada.tags%s
 D a-textio.ads		20210520051130 aef4d56d ada.text_io%s
 D a-unccon.ads		20210520051130 0e9b276f ada.unchecked_conversion%s
-D compuertaprotegida.ads  20251112181834 0e400d72 compuertaprotegida%s
-D compuertaprotegida.adb  20251112181834 9542a50b compuertaprotegida%b
+D compuertaprotegida.ads  20251112183854 57ea56ca compuertaprotegida%s
+D compuertaprotegida.adb  20251112183854 9542a50b compuertaprotegida%b
 D interfac.ads		20210520051132 edec285f interfaces%s
 D i-c.ads		20210520051132 d9beded9 interfaces.c%s
 D i-cstrin.ads		20210520051132 341d0ddf interfaces.c.strings%s
@@ -71,35 +69,35 @@ D s-wchcon.ads		20210520051136 1b7d22d2 system.wch_con%s
 D s-win32.ads		20210520051136 15ac53fb system.win32%s
 D unchconv.ads		20210520051136 ca2f9e18 unchecked_conversion%s
 G a e
-G c Z s b [iniciar compuertaprotegida__compuerta 8 17 none]
-G c Z s b [abrir compuertaprotegida__compuerta 9 17 none]
-G c Z s b [cerrar compuertaprotegida__compuerta 10 17 none]
-G c Z s b [esta_abierta compuertaprotegida__compuerta 11 16 none]
-G c Z s b [compuerta__iniciarN compuertaprotegida 8 7 none]
-G c Z s b [compuerta__iniciarP compuertaprotegida 8 7 none]
-G c Z s b [compuerta__abrirN compuertaprotegida 9 7 none]
-G c Z s b [compuerta__abrirP compuertaprotegida 9 7 none]
-G c Z s b [compuerta__cerrarN compuertaprotegida 10 7 none]
-G c Z s b [compuerta__cerrarP compuertaprotegida 10 7 none]
-G c Z s b [compuerta__esta_abiertaN compuertaprotegida 11 7 none]
-G c Z s b [compuerta__esta_abiertaP compuertaprotegida 11 7 none]
-G c Z s s [compuertaVIP compuertaprotegida 7 4 none]
+G c Z s b [iniciar compuertaprotegida__compuerta 5 17 none]
+G c Z s b [abrir compuertaprotegida__compuerta 6 17 none]
+G c Z s b [cerrar compuertaprotegida__compuerta 7 17 none]
+G c Z s b [esta_abierta compuertaprotegida__compuerta 8 16 none]
+G c Z s b [compuerta__iniciarN compuertaprotegida 5 7 none]
+G c Z s b [compuerta__iniciarP compuertaprotegida 5 7 none]
+G c Z s b [compuerta__abrirN compuertaprotegida 6 7 none]
+G c Z s b [compuerta__abrirP compuertaprotegida 6 7 none]
+G c Z s b [compuerta__cerrarN compuertaprotegida 7 7 none]
+G c Z s b [compuerta__cerrarP compuertaprotegida 7 7 none]
+G c Z s b [compuerta__esta_abiertaN compuertaprotegida 8 7 none]
+G c Z s b [compuerta__esta_abiertaP compuertaprotegida 8 7 none]
+G c Z s s [compuertaVIP compuertaprotegida 4 4 none]
 X 1 ada.ads
-16K9*Ada 20e8 13|1r6 1r23 14|1r6 1r23
+16K9*Ada 20e8 14|1r6 1r23
 X 11 a-textio.ads
-58K13*Text_IO 725e16 13|1w10 1r27 14|1w10 1r27
-506U14*Put_Line 14|10s10 18s13 27s13
+58K13*Text_IO 725e16 14|1w10 1r27
+506U14*Put_Line 14|8s10 16s13 25s13
 X 13 compuertaprotegida.ads
-3K9*CompuertaProtegida 16l5 16e23 14|3b14 38l5 38t23
-5E9*Estado_Compuerta 5e47 13r16
-5n30*Abierta{5E9} 14|17r23 24r22 33r26
-5n39*Cerrada{5E9} 13r36 14|9r20 15r22 26r23
-7W19*Compuerta 13E7 14l8 14e17 14|5b19 36l8 36t17
-8U17 Iniciar 14|7b17 11l11 11t18
-9U17 Abrir 14|13b17 20l11 20t16
-10U17 Cerrar 14|22b17 29l11 29t17
-11V16 Esta_Abierta{boolean} 14|31b16 34l11 34t23
-13e7 Estado{5E9} 14|9r10 15r13 17r13 24r13 26r13 33r17
+1K9*CompuertaProtegida 12l5 12e23 14|3b14 34l5 34t23
+2E9*Estado_Compuerta 2e47 10r16
+2n30*Abierta{2E9} 14|15r23 22r22 31r26
+2n39*Cerrada{2E9} 10r36 14|7r20 13r22 24r23
+4W19*Compuerta 10E7 11l8 11e17 14|4b19 33l8 33t17
+5U17 Iniciar 14|5b17 9l11 9t18
+6U17 Abrir 14|11b17 18l11 18t16
+7U17 Cerrar 14|20b17 27l11 27t17
+8V16 Esta_Abierta{boolean} 14|29b16 32l11 32t23
+10e7 Estado{2E9} 14|7r10 13r13 15r13 22r13 24r13 31r17
 X 31 s-stausa.ads
 208U14*Initialize 209i<c,__gnat_stack_usage_initialize>22
 273U14*Output_Results 277i<c,__gnat_stack_usage_output_results>22

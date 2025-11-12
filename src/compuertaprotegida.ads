@@ -1,7 +1,4 @@
-with Ada.Text_IO; use Ada.Text_IO;
-
 package CompuertaProtegida is
-
    type Estado_Compuerta is (Abierta, Cerrada);
 
    protected type Compuerta is
@@ -12,5 +9,4 @@ package CompuertaProtegida is
    private
       Estado : Estado_Compuerta := Cerrada;
    end Compuerta;
-
 end CompuertaProtegida;
