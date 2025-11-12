@@ -1,49 +1,77 @@
 with Ada.Text_IO; use Ada.Text_IO;
 with Ada.Real_Time; use Ada.Real_Time;
-with TemperaturaProtegida; use TemperaturaProtegida;
 
-procedure Main is
+procedure main is
 
-   -- Crear una instancia del objeto protegido
-   Temp_Reactor : TemperaturaProtegida.TemperaturaProtegida;
+   -- ============================================
+   -- TIPO PROTEGIDO PARA LA TEMPERATURA
+   -- ============================================
+   protected type TemperaturaProtegida is
+      procedure escribir(valor: Integer);
+      procedure leer(valor: out Integer);
+   private
+      temp : Integer := 1450;
+   end TemperaturaProtegida;
 
-   -- Tarea para simular el muestreo periódico
-   task Muestreador;
+   protected body TemperaturaProtegida is
+      procedure escribir(valor: Integer) is
+      begin
+         temp := valor;
+      end escribir;
 
-   task body Muestreador is
+      procedure leer(valor: out Integer) is
+      begin
+         -- SIN DELAY aquí (causaba el warning)
+         valor := temp;
+      end leer;
+   end TemperaturaProtegida;
+
+   -- ============================================
+   -- TAREA DE CONTROL DEL REACTOR
+   -- ============================================
+   task type ControlReactor (temp: access TemperaturaProtegida);
+
+   task body ControlReactor is
+      id : Integer := 1;
       Periodo : constant Time_Span := Seconds(2);
-      Siguiente : Time; --Momento del proximo muestreo
-      Temp : Temperatura;
+      Siguiente : Time;
+      temperaturaLeida : Integer;
    begin
-      Siguiente := Clock; --Instante inicial
+      Siguiente := Clock;
 
-      for I in 1..5 loop
-         -- Simular la lectura del sensor (Timer)
+      loop
+         -- SIMULAMOS LA LECTURA DEL SENSOR AQUÍ (0.1s)
          delay 0.1;
 
-         Temp_Reactor.Marca_Disponible;
+         -- Leer temperatura
+         temp.leer(temperaturaLeida);
 
-         -- Leer la temperatura
-         Temp_Reactor.Leer(Temp);
-
-         Put_Line("Muestreo " & Integer'Image(I) &
-                  ": Temperatura = " & Temperatura'Image(Temp) & "º");
+         -- Mostrar temperatura
+         Put_Line("Reactor" & Integer'Image(id) &
+                  " - Temperatura:" & Integer'Image(temperaturaLeida) & "º");
 
          -- Esperar al siguiente período
          Siguiente := Siguiente + Periodo;
          delay until Siguiente;
       end loop;
+   end ControlReactor;
 
-      Put_Line("Muestreador finalizado");
-   end Muestreador;
+   -- ============================================
+   -- VARIABLES
+   -- ============================================
+   temp1 : aliased TemperaturaProtegida;
 
+-- ============================================
+-- PROGRAMA PRINCIPAL
+-- ============================================
 begin
-   Put_Line("=== Test de TemperaturaProtegida ===");
-   Put_Line("Iniciando sistema...");
-   Put_Line("====================================");
+   Put_Line("=== Control de Reactores ===");
 
-   -- Inicializar la temperatura
-   Temp_Reactor.Iniciar;
+   declare
+      control1 : ControlReactor(temp1'Access);
+   begin
+      delay 30.0;
+   end;
 
-   -- El programa espera a que termine la tarea Muestreador
-end Main;
+   Put_Line("=== Sistema detenido ===");
+end main;

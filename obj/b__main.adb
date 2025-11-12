@@ -38,12 +38,11 @@ package body ada_main is
    E006 : Short_Integer; pragma Import (Ada, E006, "ada__calendar__delays_E");
    E103 : Short_Integer; pragma Import (Ada, E103, "ada__real_time_E");
    E145 : Short_Integer; pragma Import (Ada, E145, "ada__text_io_E");
-   E182 : Short_Integer; pragma Import (Ada, E182, "system__tasking__initialization_E");
-   E170 : Short_Integer; pragma Import (Ada, E170, "system__tasking__protected_objects_E");
-   E186 : Short_Integer; pragma Import (Ada, E186, "system__tasking__protected_objects__entries_E");
-   E188 : Short_Integer; pragma Import (Ada, E188, "system__tasking__queuing_E");
-   E194 : Short_Integer; pragma Import (Ada, E194, "system__tasking__stages_E");
-   E196 : Short_Integer; pragma Import (Ada, E196, "temperaturaprotegida_E");
+   E175 : Short_Integer; pragma Import (Ada, E175, "system__tasking__initialization_E");
+   E165 : Short_Integer; pragma Import (Ada, E165, "system__tasking__protected_objects_E");
+   E181 : Short_Integer; pragma Import (Ada, E181, "system__tasking__protected_objects__entries_E");
+   E179 : Short_Integer; pragma Import (Ada, E179, "system__tasking__queuing_E");
+   E171 : Short_Integer; pragma Import (Ada, E171, "system__tasking__stages_E");
 
    Sec_Default_Sized_Stacks : array (1 .. 1) of aliased System.Secondary_Stack.SS_Stack (System.Parameters.Runtime_Default_Sec_Stack_Size);
 
@@ -54,7 +53,7 @@ package body ada_main is
 
    procedure finalize_library is
    begin
-      E186 := E186 - 1;
+      E181 := E181 - 1;
       declare
          procedure F1;
          pragma Import (Ada, F1, "system__tasking__protected_objects__entries__finalize_spec");
@@ -179,15 +178,15 @@ package body ada_main is
            False, False, False, True, False, False, True, True, 
            False, True, True, False, True, True, True, True, 
            False, False, False, False, False, True, False, True, 
-           True, False, True, False, True, True, False, True, 
+           True, False, False, False, True, True, False, True, 
            False, True, False, False, False, True, False, False, 
            False, False, False, True, False, False, True, False, 
            True, True, True, False, False, True, False, True, 
            True, True, False, True, True, False, True, True, 
            True, True, False, False, False, False, False, False, 
-           False, False, True, False, False, True, False, True, 
+           False, False, False, False, False, True, False, True, 
            False),
-         Count => (0, 0, 0, 1, 0, 0, 1, 0, 1, 0),
+         Count => (0, 0, 0, 0, 0, 0, 1, 0, 1, 0),
          Unknown => (False, False, False, False, False, False, True, False, True, False));
       Priority_Specific_Dispatching :=
         Local_Priority_Specific_Dispatching'Address;
@@ -273,16 +272,15 @@ package body ada_main is
       Ada.Text_Io'Elab_Body;
       E145 := E145 + 1;
       System.Tasking.Initialization'Elab_Body;
-      E182 := E182 + 1;
+      E175 := E175 + 1;
       System.Tasking.Protected_Objects'Elab_Body;
-      E170 := E170 + 1;
+      E165 := E165 + 1;
       System.Tasking.Protected_Objects.Entries'Elab_Spec;
-      E186 := E186 + 1;
+      E181 := E181 + 1;
       System.Tasking.Queuing'Elab_Body;
-      E188 := E188 + 1;
+      E179 := E179 + 1;
       System.Tasking.Stages'Elab_Body;
-      E194 := E194 + 1;
-      E196 := E196 + 1;
+      E171 := E171 + 1;
    end adainit;
 
    procedure Ada_Main_Program;
@@ -320,7 +318,6 @@ package body ada_main is
    end;
 
 --  BEGIN Object file/option list
-   --   C:\Users\villa\Desktop\USAL\YO\4 Curso\1 CUATRI\PROGRA\ADA\trabajo\obj\temperaturaprotegida.o
    --   C:\Users\villa\Desktop\USAL\YO\4 Curso\1 CUATRI\PROGRA\ADA\trabajo\obj\main.o
    --   -LC:\Users\villa\Desktop\USAL\YO\4 Curso\1 CUATRI\PROGRA\ADA\trabajo\obj\
    --   -LC:\Users\villa\Desktop\USAL\YO\4 Curso\1 CUATRI\PROGRA\ADA\trabajo\obj\

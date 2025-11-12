@@ -4,7 +4,7 @@ package body TemperaturaProtegida is -- implementación del paquete
 
    protected body TemperaturaProtegida is
 
-      -- Inicializar la temperatura a 1450º
+      -- Productor (Produce datos)
       procedure Iniciar is
       begin
          Temp_Actual := 1450.0;
@@ -13,6 +13,7 @@ package body TemperaturaProtegida is -- implementación del paquete
       end Iniciar;
 
       -- Leer la temperatura (con barrera de sincronización)
+      -- Consumidor (consume datos)
       entry Leer(Temp : out Temperatura) when Dato_Disponible is
       begin
          Temp := Temp_Actual;

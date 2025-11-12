@@ -40,7 +40,7 @@ package ada_main is
    pragma Export (C, main, "main");
 
    type Version_32 is mod 2 ** 32;
-   u00001 : constant Version_32 := 16#aafc3651#;
+   u00001 : constant Version_32 := 16#0938aa12#;
    pragma Export (C, u00001, "mainB");
    u00002 : constant Version_32 := 16#2e11c0b1#;
    pragma Export (C, u00002, "system__standard_libraryB");
@@ -366,76 +366,62 @@ package ada_main is
    pragma Export (C, u00162, "system__concat_4B");
    u00163 : constant Version_32 := 16#519e7a34#;
    pragma Export (C, u00163, "system__concat_4S");
-   u00164 : constant Version_32 := 16#6424aad3#;
-   pragma Export (C, u00164, "system__img_fltS");
-   u00165 : constant Version_32 := 16#ecc88e78#;
-   pragma Export (C, u00165, "system__fat_fltS");
-   u00166 : constant Version_32 := 16#2549028f#;
-   pragma Export (C, u00166, "system__img_utilB");
-   u00167 : constant Version_32 := 16#44802e3b#;
-   pragma Export (C, u00167, "system__img_utilS");
-   u00168 : constant Version_32 := 16#690df0ad#;
-   pragma Export (C, u00168, "system__powten_fltS");
-   u00169 : constant Version_32 := 16#ac06ab59#;
-   pragma Export (C, u00169, "system__tasking__protected_objectsB");
-   u00170 : constant Version_32 := 16#242da0e0#;
-   pragma Export (C, u00170, "system__tasking__protected_objectsS");
-   u00171 : constant Version_32 := 16#2e7731ce#;
-   pragma Export (C, u00171, "system__soft_links__taskingB");
-   u00172 : constant Version_32 := 16#e939497e#;
-   pragma Export (C, u00172, "system__soft_links__taskingS");
-   u00173 : constant Version_32 := 16#3880736e#;
-   pragma Export (C, u00173, "ada__exceptions__is_null_occurrenceB");
-   u00174 : constant Version_32 := 16#5ca174ae#;
-   pragma Export (C, u00174, "ada__exceptions__is_null_occurrenceS");
-   u00175 : constant Version_32 := 16#ef7f0714#;
-   pragma Export (C, u00175, "system__tasking__protected_objects__operationsB");
-   u00176 : constant Version_32 := 16#07408f44#;
-   pragma Export (C, u00176, "system__tasking__protected_objects__operationsS");
-   u00177 : constant Version_32 := 16#100eaf58#;
-   pragma Export (C, u00177, "system__restrictionsB");
-   u00178 : constant Version_32 := 16#45aa48e1#;
-   pragma Export (C, u00178, "system__restrictionsS");
-   u00179 : constant Version_32 := 16#886988be#;
-   pragma Export (C, u00179, "system__tasking__entry_callsB");
-   u00180 : constant Version_32 := 16#526fb901#;
-   pragma Export (C, u00180, "system__tasking__entry_callsS");
-   u00181 : constant Version_32 := 16#d499f4ac#;
-   pragma Export (C, u00181, "system__tasking__initializationB");
-   u00182 : constant Version_32 := 16#cd0eb8a9#;
-   pragma Export (C, u00182, "system__tasking__initializationS");
-   u00183 : constant Version_32 := 16#132211d8#;
-   pragma Export (C, u00183, "system__tasking__task_attributesB");
-   u00184 : constant Version_32 := 16#7dbadc03#;
-   pragma Export (C, u00184, "system__tasking__task_attributesS");
-   u00185 : constant Version_32 := 16#d5216b8e#;
-   pragma Export (C, u00185, "system__tasking__protected_objects__entriesB");
-   u00186 : constant Version_32 := 16#7daf93e7#;
-   pragma Export (C, u00186, "system__tasking__protected_objects__entriesS");
-   u00187 : constant Version_32 := 16#1f882186#;
-   pragma Export (C, u00187, "system__tasking__queuingB");
-   u00188 : constant Version_32 := 16#73e13001#;
-   pragma Export (C, u00188, "system__tasking__queuingS");
-   u00189 : constant Version_32 := 16#acbd1abf#;
-   pragma Export (C, u00189, "system__tasking__utilitiesB");
-   u00190 : constant Version_32 := 16#6b757be7#;
-   pragma Export (C, u00190, "system__tasking__utilitiesS");
-   u00191 : constant Version_32 := 16#2ebb1120#;
-   pragma Export (C, u00191, "system__tasking__rendezvousB");
-   u00192 : constant Version_32 := 16#da433d5e#;
-   pragma Export (C, u00192, "system__tasking__rendezvousS");
-   u00193 : constant Version_32 := 16#ead5bc8c#;
-   pragma Export (C, u00193, "system__tasking__stagesB");
-   u00194 : constant Version_32 := 16#6153a6f3#;
-   pragma Export (C, u00194, "system__tasking__stagesS");
-   u00195 : constant Version_32 := 16#3d00c840#;
-   pragma Export (C, u00195, "temperaturaprotegidaB");
-   u00196 : constant Version_32 := 16#a601bb2e#;
-   pragma Export (C, u00196, "temperaturaprotegidaS");
-   u00197 : constant Version_32 := 16#eca5ecae#;
-   pragma Export (C, u00197, "system__memoryB");
-   u00198 : constant Version_32 := 16#76873720#;
-   pragma Export (C, u00198, "system__memoryS");
+   u00164 : constant Version_32 := 16#ac06ab59#;
+   pragma Export (C, u00164, "system__tasking__protected_objectsB");
+   u00165 : constant Version_32 := 16#242da0e0#;
+   pragma Export (C, u00165, "system__tasking__protected_objectsS");
+   u00166 : constant Version_32 := 16#2e7731ce#;
+   pragma Export (C, u00166, "system__soft_links__taskingB");
+   u00167 : constant Version_32 := 16#e939497e#;
+   pragma Export (C, u00167, "system__soft_links__taskingS");
+   u00168 : constant Version_32 := 16#3880736e#;
+   pragma Export (C, u00168, "ada__exceptions__is_null_occurrenceB");
+   u00169 : constant Version_32 := 16#5ca174ae#;
+   pragma Export (C, u00169, "ada__exceptions__is_null_occurrenceS");
+   u00170 : constant Version_32 := 16#ead5bc8c#;
+   pragma Export (C, u00170, "system__tasking__stagesB");
+   u00171 : constant Version_32 := 16#6153a6f3#;
+   pragma Export (C, u00171, "system__tasking__stagesS");
+   u00172 : constant Version_32 := 16#100eaf58#;
+   pragma Export (C, u00172, "system__restrictionsB");
+   u00173 : constant Version_32 := 16#45aa48e1#;
+   pragma Export (C, u00173, "system__restrictionsS");
+   u00174 : constant Version_32 := 16#d499f4ac#;
+   pragma Export (C, u00174, "system__tasking__initializationB");
+   u00175 : constant Version_32 := 16#cd0eb8a9#;
+   pragma Export (C, u00175, "system__tasking__initializationS");
+   u00176 : constant Version_32 := 16#132211d8#;
+   pragma Export (C, u00176, "system__tasking__task_attributesB");
+   u00177 : constant Version_32 := 16#7dbadc03#;
+   pragma Export (C, u00177, "system__tasking__task_attributesS");
+   u00178 : constant Version_32 := 16#1f882186#;
+   pragma Export (C, u00178, "system__tasking__queuingB");
+   u00179 : constant Version_32 := 16#73e13001#;
+   pragma Export (C, u00179, "system__tasking__queuingS");
+   u00180 : constant Version_32 := 16#d5216b8e#;
+   pragma Export (C, u00180, "system__tasking__protected_objects__entriesB");
+   u00181 : constant Version_32 := 16#7daf93e7#;
+   pragma Export (C, u00181, "system__tasking__protected_objects__entriesS");
+   u00182 : constant Version_32 := 16#2ebb1120#;
+   pragma Export (C, u00182, "system__tasking__rendezvousB");
+   u00183 : constant Version_32 := 16#da433d5e#;
+   pragma Export (C, u00183, "system__tasking__rendezvousS");
+   u00184 : constant Version_32 := 16#886988be#;
+   pragma Export (C, u00184, "system__tasking__entry_callsB");
+   u00185 : constant Version_32 := 16#526fb901#;
+   pragma Export (C, u00185, "system__tasking__entry_callsS");
+   u00186 : constant Version_32 := 16#ef7f0714#;
+   pragma Export (C, u00186, "system__tasking__protected_objects__operationsB");
+   u00187 : constant Version_32 := 16#07408f44#;
+   pragma Export (C, u00187, "system__tasking__protected_objects__operationsS");
+   u00188 : constant Version_32 := 16#acbd1abf#;
+   pragma Export (C, u00188, "system__tasking__utilitiesB");
+   u00189 : constant Version_32 := 16#6b757be7#;
+   pragma Export (C, u00189, "system__tasking__utilitiesS");
+   u00190 : constant Version_32 := 16#eca5ecae#;
+   pragma Export (C, u00190, "system__memoryB");
+   u00191 : constant Version_32 := 16#76873720#;
+   pragma Export (C, u00191, "system__memoryS");
 
    --  BEGIN ELABORATION ORDER
    --  ada%s
@@ -453,7 +439,6 @@ package ada_main is
    --  system.crtl%s
    --  interfaces.c_streams%s
    --  interfaces.c_streams%b
-   --  system.powten_flt%s
    --  system.restrictions%s
    --  system.restrictions%b
    --  system.storage_elements%s
@@ -472,8 +457,6 @@ package ada_main is
    --  system.traceback_entries%b
    --  system.unsigned_types%s
    --  system.img_uns%s
-   --  system.img_util%s
-   --  system.img_util%b
    --  system.wch_con%s
    --  system.wch_con%b
    --  system.wch_jis%s
@@ -570,8 +553,6 @@ package ada_main is
    --  interfaces.c.strings%b
    --  system.arith_64%s
    --  system.arith_64%b
-   --  system.fat_flt%s
-   --  system.img_flt%s
    --  system.multiprocessors%s
    --  system.multiprocessors%b
    --  system.os_interface%s
@@ -633,8 +614,6 @@ package ada_main is
    --  system.tasking.rendezvous%b
    --  system.tasking.stages%s
    --  system.tasking.stages%b
-   --  temperaturaprotegida%s
-   --  temperaturaprotegida%b
    --  main%b
    --  END ELABORATION ORDER
 

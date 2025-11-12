@@ -6,7 +6,7 @@ package TemperaturaProtegida is
    -- Definición del tipo Temperatura
    type Temperatura is new Float range 0.0 .. 3000.0;
 
-   -- Protected type para manejar la temperatura de forma segura - establece la tempratura mas alta del sistema
+   -- Protected type para manejar la temperatura de forma segura
    protected type TemperaturaProtegida is
       pragma Priority(System.Default_Priority);
 
