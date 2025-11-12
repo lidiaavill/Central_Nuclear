@@ -1,0 +1,128 @@
+V "GNAT Lib v2021"
+A -gnatA
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_DELAY
+RV NO_EXCEPTION_HANDLERS
+RV NO_EXCEPTION_PROPAGATION
+RV NO_EXCEPTIONS
+RV NO_FIXED_POINT
+RV NO_FLOATING_POINT
+RV NO_IO
+RV NO_PROTECTED_TYPES
+RV NO_RELATIVE_DELAY
+RV NO_STANDARD_STORAGE_POOLS
+RV NO_IMPLEMENTATION_PRAGMAS
+RV MAX_PROTECTED_ENTRIES=1
+
+U temperaturaprotegida%b  temperaturaprotegida.adb  25de4ac1 NE OO PK
+W ada%s			ada.ads			ada.ali
+Z ada.calendar.delays%s	a-caldel.adb		a-caldel.ali
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W ada.text_io%s		a-textio.adb		a-textio.ali
+Z system%s		system.ads		system.ali
+Z system.soft_links%s	s-soflin.adb		s-soflin.ali
+Z system.tasking.protected_objects%s  s-taprob.adb  s-taprob.ali
+Z system.tasking.protected_objects.entries%s  s-tpoben.adb  s-tpoben.ali
+Z system.tasking.protected_objects.operations%s  s-tpobop.adb  s-tpobop.ali
+
+U temperaturaprotegida%s  temperaturaprotegida.ads  ec562910 EE NE OO PK
+W ada%s			ada.ads			ada.ali
+Z ada.exceptions%s	a-except.adb		a-except.ali
+W ada.real_time%s	a-reatim.adb		a-reatim.ali
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W system%s		system.ads		system.ali
+Z system.tasking.protected_objects%s  s-taprob.adb  s-taprob.ali
+Z system.tasking.protected_objects.entries%s  s-tpoben.adb  s-tpoben.ali
+
+D ada.ads		20210520051132 76789da1 ada%s
+D a-calend.ads		20210520051128 474d9720 ada.calendar%s
+D a-caldel.ads		20210520051128 9f20b83d ada.calendar.delays%s
+D a-except.ads		20210520051128 946f3014 ada.exceptions%s
+D a-finali.ads		20210520051128 bf4f806b ada.finalization%s
+D a-ioexce.ads		20210520051128 e4a01f64 ada.io_exceptions%s
+D a-reatim.ads		20210520051128 0240fc73 ada.real_time%s
+D a-stream.ads		20210520051130 119b8fb3 ada.streams%s
+D a-string.ads		20210520051130 90ac6797 ada.strings%s
+D a-sttebu.ads		20210520051130 18209c64 ada.strings.text_buffers%s
+D a-stuten.ads		20210520051130 808c40ad ada.strings.utf_encoding%s
+D a-tags.ads		20210520051130 9eaa38c6 ada.tags%s
+D a-textio.ads		20210520051130 aef4d56d ada.text_io%s
+D a-unccon.ads		20210520051130 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20210520051132 edec285f interfaces%s
+D i-c.ads		20210520051132 d9beded9 interfaces.c%s
+D i-cstrin.ads		20210520051132 341d0ddf interfaces.c.strings%s
+D i-cstrea.ads		20210520051132 e53d8b8e interfaces.c_streams%s
+D system.ads		20210520051136 2ffa5114 system%s
+D s-atacco.ads		20210520051132 4c36d12f system.address_to_access_conversions%s
+D s-crtl.ads		20210520051132 0ebbdb71 system.crtl%s
+D s-exctab.ads		20210520051132 54135002 system.exception_table%s
+D s-ficobl.ads		20210520051132 078245e4 system.file_control_block%s
+D s-finroo.ads		20210520051132 4ff27390 system.finalization_root%s
+D s-multip.ads		20210520051134 38ac9f73 system.multiprocessors%s
+D s-osinte.ads		20210520051128 97504df8 system.os_interface%s
+D s-parame.ads		20210520051134 4752c4cb system.parameters%s
+D s-putima.ads		20210520051134 4e095881 system.put_images%s
+D s-secsta.ads		20210520051134 9b3ab94b system.secondary_stack%s
+D s-soflin.ads		20210520051134 a7318a92 system.soft_links%s
+D s-stache.ads		20210520051134 a37c21ec system.stack_checking%s
+D s-stausa.ads		20210520051134 017a0a05 system.stack_usage%s
+D s-stalib.ads		20210520051134 472fbca8 system.standard_library%s
+D s-stoele.ads		20210520051134 2dc34a04 system.storage_elements%s
+D s-stoele.adb		20210520051134 ed88f8fb system.storage_elements%b
+D s-tasinf.ads		20210520051128 601f6b72 system.task_info%s
+D s-taspri.ads		20210520051128 a1350802 system.task_primitives%s
+D s-taprop.ads		20210520051128 6eefbe12 system.task_primitives.operations%s
+D s-taskin.ads		20210520051128 88fba9ad system.tasking%s
+D s-taprob.ads		20210520051128 acd6094d system.tasking.protected_objects%s
+D s-tpoben.ads		20210520051128 60ad3dae system.tasking.protected_objects.entries%s
+D s-tpobop.ads		20210520051128 5f548bb3 system.tasking.protected_objects.operations%s
+D s-traent.ads		20210520051134 26a8d361 system.traceback_entries%s
+D s-unstyp.ads		20210520051134 2b077493 system.unsigned_types%s
+D s-wchcon.ads		20210520051136 1b7d22d2 system.wch_con%s
+D s-win32.ads		20210520051136 15ac53fb system.win32%s
+D temperaturaprotegida.ads  20251112095436 c1ec8477 temperaturaprotegida%s
+D temperaturaprotegida.adb  20251112095420 4ac61bdb temperaturaprotegida%b
+D unchconv.ads		20210520051136 ca2f9e18 unchecked_conversion%s
+G a e
+G c Z s b [iniciar temperaturaprotegida__temperaturaprotegida 14 17 none]
+G c Z s b [leer temperaturaprotegida__temperaturaprotegida 15 13 none]
+G c Z s b [timer temperaturaprotegida__temperaturaprotegida 16 17 none]
+G c Z s b [temperaturaprotegida__iniciarN temperaturaprotegida 14 7 none]
+G c Z s b [temperaturaprotegida__iniciarP temperaturaprotegida 14 7 none]
+G c Z s b [temperaturaprotegida__timerN temperaturaprotegida 16 7 none]
+G c Z s b [temperaturaprotegida__timerP temperaturaprotegida 16 7 none]
+G c Z s s [temperaturaprotegidaVDI temperaturaprotegida 10 4 none]
+G c Z s s [temperaturaprotegidaVDF temperaturaprotegida 10 4 none]
+G c Z s s [temperaturaprotegidaVIP temperaturaprotegida 10 4 none]
+G c Z s s [P2sIP temperaturaprotegida 15 7 none]
+X 1 ada.ads
+16K9*Ada 20e8 47|2r6 2r25 48|1r6 1r23
+X 7 a-reatim.ads
+39K13*Real_Time 185e18 47|2w10 2r29
+X 13 a-textio.ads
+58K13*Text_IO 725e16 48|1w10 1r27
+506U14*Put_Line 48|12s10
+X 19 system.ads
+37K9*System 193e11 47|1w6 11r33
+100I12*Any_Priority{integer}
+102I12*Interrupt_Priority{100I12} 47|11r40
+X 32 s-stausa.ads
+208U14*Initialize 209i<c,__gnat_stack_usage_initialize>22
+273U14*Output_Results 277i<c,__gnat_stack_usage_output_results>22
+X 47 temperaturaprotegida.ads
+4K9*TemperaturaProtegida 24l5 24e25 48|3b14 37l5 37t25
+7F9*Temperatura<float> 15r29 20r21 48|16r29
+10W19*TemperaturaProtegida 20E7 22l8 22e28 48|5b19 35l8 35t28
+14U17 Iniciar 48|8b17 13l11 13t18
+15Y13 Leer 15<18 48|16b13 20l11 20t15
+15f18 Temp{7F9} 48|18m10
+16U17 Timer 48|23b17 33l11 33t16
+20f7 Temp_Actual{7F9} 48|10r10 18r18
+21b7 Dato_Disponible{boolean} 48|11r10 16r47 19r10 29r10
+X 48 temperaturaprotegida.adb
+16f18 Temp{47|7F9}
+
